@@ -1,0 +1,135 @@
+@model StudentMvcApp.Models.Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="container">
+    <div class="details-container">
+        <h1>Student Details</h1>
+        <hr />
+
+        <div class="student-card">
+            <div class="detail-row">
+                <span class="detail-label">ID:</span>
+                <span class="detail-value">@Model.Id</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Student Name:</span>
+                <span class="detail-value">@Model.StudentName</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Age:</span>
+                <span class="detail-value">@Model.Age years old</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Email:</span>
+                <span class="detail-value">@(string.IsNullOrEmpty(Model.Email) ? "N/A" : Model.Email)</span>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .details-container {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .details-container h1 {
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .details-container hr {
+        margin-bottom: 25px;
+        border: 0;
+        border-top: 2px solid #e9ecef;
+    }
+
+    .student-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 30px;
+        border-radius: 10px;
+        color: white;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .detail-row {
+        display: flex;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        min-width: 150px;
+        opacity: 0.9;
+    }
+
+    .detail-value {
+        font-size: 18px;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 10px 24px;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        color: #212529;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background-color: #5a6268;
+    }
+</style>
